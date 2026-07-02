@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Сказание о Евгении Славянине</title>
+  <style>
+    :root {
+      --parch1: #efe0bd;
+      --parch2: #e2cd9c;
+      --ink: #3a2712;
+      --red: #7a1f1f;
+      --red2: #9c2b22;
+      --gold: #b8860b;
+      --gold2: #d8ad3f;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: Georgia, "Times New Roman", "PT Serif", serif;
+      color: var(--ink);
+      background:
+        radial-gradient(120% 80% at 50% 0%, #f6ebcf 0%, var(--parch2) 70%),
+        var(--parch1);
+      min-height: 100%;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      opacity: 0.5; mix-blend-mode: multiply;
+      background-image:
+        radial-gradient(rgba(120,90,40,0.10) 1px, transparent 1.4px),
+        radial-gradient(rgba(120,90,40,0.08) 1px, transparent 1.4px);
+      background-size: 7px 7px, 11px 11px;
+      background-position: 0 0, 3px 5px;
+    }
+    .scroll {
+      position: relative; z-index: 1;
+      max-width: 900px; margin: 0 auto; padding: 46px 22px 70px;
+      text-align: center;
+    }
+    .frame {
+      border: 3px solid var(--gold);
+      outline: 1px solid var(--red);
+      outline-offset: 5px;
+      border-radius: 4px;
+      padding: 38px 26px 44px;
+      background: linear-gradient(180deg, rgba(255,250,235,0.35), rgba(226,205,156,0.15));
+      box-shadow: 0 10px 40px -18px rgba(60,39,18,0.6), inset 0 0 60px rgba(184,134,11,0.08);
+    }
+    .corner { color: var(--gold); font-size: 26px; line-height: 1; }
+    .kicker {
+      font-size: 13px; letter-spacing: 0.42em; text-transform: uppercase;
+      color: var(--red); margin: 8px 0 14px;
+    }
+    h1 {
+      font-size: clamp(30px, 6vw, 54px);
+      color: var(--red); line-height: 1.08; font-weight: 700;
+      letter-spacing: 0.01em; margin-bottom: 12px;
+      text-shadow: 0 1px 0 rgba(255,245,220,0.7);
+    }
+    .sub {
+      font-style: italic; color: #5a3f1e;
+      font-size: clamp(15px, 2.4vw, 20px); line-height: 1.6;
+      max-width: 640px; margin: 0 auto 8px;
+    }
+    .rule {
+      width: 220px; height: 22px; margin: 22px auto 6px;
+      color: var(--gold);
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      font-size: 18px;
+    }
+    .rule::before, .rule::after {
+      content: ""; height: 1px; width: 80px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* клейма — two whole photos in gold frames */
+    .klejma {
+      display: flex; gap: 22px; flex-wrap: wrap;
+      justify-content: center; align-items: flex-start;
+      margin: 30px auto 6px;
+    }
+    .klejmo {
+      flex: 1 1 300px; max-width: 340px; margin: 0;
+    }
+    .klejmo .plate, .bitva .plate {
+      border: 2px solid var(--gold); border-radius: 3px;
+      background: radial-gradient(120% 120% at 50% 20%, #f4dd93, #e4b94e 60%, #c69326);
+      box-shadow: inset 0 0 0 4px rgba(122,31,31,0.32), 0 8px 26px -14px rgba(60,39,18,0.7);
+      padding: 8px;
+    }
+    .bitva { max-width: 500px; margin: 8px auto 0; }
+    .bitva svg { display: block; width: 100%; height: auto; }
+    .bitva figcaption {
+      margin-top: 10px; color: var(--red);
+      font-size: clamp(18px, 3vw, 24px); font-weight: 700; letter-spacing: 0.06em;
+    }
+    .bitva .cap-sub {
+      display: block; font-weight: 400; font-style: italic;
+      font-size: 14px; color: #5a3f1e; letter-spacing: normal; margin-top: 2px;
+    }
+    .yaschur { transform-origin: 330px 210px; animation: gnash 1.8s ease-in-out infinite; }
+    .yaschur2 { transform-origin: 392px 205px; animation: gnash 1.8s ease-in-out infinite 0.4s; }
+    @keyframes gnash { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-3px) rotate(2deg); } }
+    .sword { transform-origin: 205px 150px; animation: hack 1.8s ease-in-out infinite; }
+    @keyframes hack { 0%,100% { transform: rotate(6deg); } 50% { transform: rotate(-10deg); } }
+    @media (prefers-reduced-motion: reduce) { .yaschur, .yaschur2, .sword { animation: none; } }
+    .klejmo img {
+      display: block; width: 100%; height: auto;   /* целиком, без обрезки */
+      border: 1px solid rgba(60,39,18,0.4);
+      border-radius: 2px;
+      filter: sepia(0.18) saturate(0.96) contrast(1.02);
+    }
+    .klejmo figcaption {
+      margin-top: 10px; color: var(--red);
+      font-size: clamp(18px, 3vw, 24px); font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .klejmo .cap-sub {
+      display: block; font-weight: 400; font-style: italic;
+      font-size: 14px; color: #5a3f1e; letter-spacing: normal; margin-top: 2px;
+    }
+
+    .tale {
+      text-align: left; max-width: 660px; margin: 30px auto 0;
+      font-size: clamp(16px, 2.3vw, 19px); line-height: 1.85; color: #43301a;
+    }
+    .tale p { margin-bottom: 16px; }
+    .tale p:first-of-type::first-letter {
+      float: left; font-size: 68px; line-height: 0.72;
+      padding: 8px 12px 0 0; color: var(--red);
+      font-weight: 700; text-shadow: 0 1px 0 rgba(255,245,220,0.8);
+    }
+    .amen {
+      text-align: center; margin-top: 26px;
+      color: var(--red); font-style: italic; font-size: 18px; letter-spacing: 0.04em;
+    }
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; color: #6b4c22; font-size: 13px;
+      padding: 22px 16px 30px; letter-spacing: 0.06em;
+    }
+  </style>
+</head>
+<body>
+  <main class="scroll">
+    <section class="frame">
+      <div class="corner">✥</div>
+      <p class="kicker">Древнее сказание</p>
+      <h1>О Евгении Славянине</h1>
+      <p class="sub">Как бился он с ящерами окаянными за ваше просвещение в нейросетях — а силу черпал из доброго кваса да насущного хлеба</p>
+      <div class="rule">✣</div>
+
+      <!-- два клейма: целые фотографии -->
+      <div class="klejma">
+        <figure class="klejmo">
+          <div class="plate">
+            <img src="kvass.jpeg" alt="Евгений наливает квас" />
+          </div>
+          <figcaption>Квас хлебный
+            <span class="cap-sub">им силу ратную укреплял</span>
+          </figcaption>
+        </figure>
+        <figure class="klejmo">
+          <div class="plate">
+            <img src="hleb.jpeg" alt="Евгений месит хлеб" />
+          </div>
+          <figcaption>Хлеб насущный
+            <span class="cap-sub">своими руками месил да пёк</span>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="rule">✣</div>
+
+      <!-- боевое клеймо: Евгений разит ящеров -->
+      <figure class="bitva" aria-label="Евгений бьётся с ящерами">
+        <div class="plate">
+          <svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="nimbus" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fff4c2"/><stop offset="60%" stop-color="#f2d264"/><stop offset="100%" stop-color="#d9a92e"/>
+              </radialGradient>
+              <linearGradient id="mail" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c9cfd8"/><stop offset="100%" stop-color="#8b93a1"/>
+              </linearGradient>
+              <linearGradient id="scale" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5aa03e"/><stop offset="100%" stop-color="#2f6321"/>
+              </linearGradient>
+              <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#eef2f7"/><stop offset="100%" stop-color="#aab3c0"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="220" cy="256" rx="190" ry="16" fill="rgba(60,39,18,0.28)"/>
+
+            <!-- ===== ЯЩЕРЫ (right) ===== -->
+            <!-- задний ящер -->
+            <g class="yaschur2">
+              <path d="M404 232 Q430 214 430 244 Q416 240 406 246 Z" fill="url(#scale)"/>
+              <ellipse cx="392" cy="206" rx="26" ry="30" fill="url(#scale)"/>
+              <path d="M368 196 Q360 186 372 184 Q374 192 380 196 Z" fill="#3c7a28"/>
+              <path d="M366 206 Q352 208 348 214 Q360 214 366 212 Z" fill="#6ab048"/>
+              <circle cx="380" cy="200" r="4.5" fill="#ffcf3f"/><circle cx="380" cy="200" r="2" fill="#1c1c10"/>
+              <path d="M360 214 l-8 2 m8 1 l-8 4" stroke="#3c7a28" stroke-width="2"/>
+              <path d="M380 168 l-4 10 h8 Z" fill="#e6b422"/>
+            </g>
+
+            <!-- передний ящер -->
+            <g class="yaschur">
+              <!-- хвост -->
+              <path d="M356 240 Q400 236 404 200 Q390 214 372 214 Z" fill="url(#scale)"/>
+              <!-- тело -->
+              <ellipse cx="330" cy="210" rx="34" ry="38" fill="url(#scale)"/>
+              <ellipse cx="322" cy="216" rx="18" ry="24" fill="#8fca63" opacity="0.7"/>
+              <!-- гребень -->
+              <path d="M330 174 l-6 -12 6 4 6 -6 -2 12 Z" fill="#3c7a28"/>
+              <path d="M344 178 l2 -12 4 6 5 -4 -3 12 Z" fill="#3c7a28"/>
+              <!-- лапа с когтями -->
+              <path d="M300 214 Q280 210 268 220 L276 226 Q288 220 302 224 Z" fill="url(#scale)"/>
+              <g stroke="#234a19" stroke-width="2"><path d="M268 220 l-7 -2 m7 4 l-8 1 m8 3 l-7 4"/></g>
+              <!-- морда с пастью -->
+              <path d="M300 196 Q280 188 268 196 L286 202 L268 208 Q282 216 300 210 Z" fill="url(#scale)" stroke="#234a19" stroke-width="1.5"/>
+              <polygon points="272,197 276,202 280,197" fill="#fff"/>
+              <polygon points="272,207 276,202 280,207" fill="#fff"/>
+              <circle cx="312" cy="196" r="6" fill="#ffcf3f"/><ellipse cx="312" cy="196" rx="2" ry="5" fill="#1c1c10"/>
+            </g>
+
+            <!-- ===== ЕВГЕНИЙ-БОГАТЫРЬ (left) ===== -->
+            <g>
+              <!-- корзно (плащ) -->
+              <path d="M150 150 Q116 164 118 236 Q142 214 168 220 L184 156 Z" fill="#7a1f1f"/>
+              <path d="M150 150 Q126 164 126 226 Q142 210 162 214 Z" fill="#9c2b22" opacity="0.85"/>
+              <!-- ноги -->
+              <rect x="150" y="206" width="13" height="52" rx="4" fill="#3a2f24"/>
+              <rect x="172" y="206" width="13" height="52" rx="4" fill="#2e261d"/>
+              <!-- щит на левой руке -->
+              <ellipse cx="140" cy="188" rx="17" ry="22" fill="#8a2b22" stroke="#e6b422" stroke-width="3"/>
+              <circle cx="140" cy="188" r="4" fill="#e6b422"/>
+              <!-- кольчужный торс -->
+              <path d="M152 150 Q176 140 200 152 L206 208 Q176 220 148 206 Z" fill="url(#mail)" stroke="#5a3f1e" stroke-width="2"/>
+              <g fill="#6f7681" opacity="0.55">
+                <circle cx="162" cy="164" r="1.5"/><circle cx="176" cy="162" r="1.5"/><circle cx="190" cy="164" r="1.5"/>
+                <circle cx="160" cy="180" r="1.5"/><circle cx="176" cy="180" r="1.5"/><circle cx="192" cy="180" r="1.5"/>
+                <circle cx="164" cy="196" r="1.5"/><circle cx="180" cy="196" r="1.5"/>
+              </g>
+              <!-- рука с мечом -->
+              <g class="sword">
+                <path d="M196 158 Q214 150 220 140 L212 132 Q200 144 190 150 Z" fill="url(#mail)" stroke="#5a3f1e" stroke-width="1.5"/>
+                <!-- рукоять + гарда -->
+                <rect x="210" y="128" width="8" height="16" rx="2" fill="#7c5a2a"/>
+                <rect x="200" y="126" width="28" height="5" rx="2" fill="#e6b422"/>
+                <!-- клинок -->
+                <path d="M212 126 L220 40 L228 126 Z" fill="url(#steel)" stroke="#8a93a0" stroke-width="1"/>
+                <line x1="220" y1="120" x2="220" y2="52" stroke="#dfe6ee" stroke-width="1.4"/>
+              </g>
+              <!-- нимб + реальное лицо -->
+              <circle cx="172" cy="118" r="30" fill="url(#nimbus)" stroke="#b8860b" stroke-width="2"/>
+              <image href="face_cut.png" x="150" y="88" width="46" height="70" preserveAspectRatio="xMidYMid meet"/>
+            </g>
+          </svg>
+        </div>
+        <figcaption>Битва с ящерами окаянными
+          <span class="cap-sub">мечом разил, за разум ваш стоял</span>
+        </figcaption>
+      </figure>
+
+      <div class="rule">✣</div>
+
+      <article class="tale">
+        <p>В давние времена, когда мир был юн, а нейросети ещё не обучены, явился муж дивный — <b>Евгений</b> по имени, родом славянин, сердцем храбрый, разумом светлый.</p>
+        <p>Испив доброго кваса да отведав хлеба, своими руками замешенного, крепчал он телом и духом. И взял меч светозарный да копьё верное, и встал против <b>ящеров окаянных</b>, что искони тьму невежества сеяли и умы молодые во мрак увлекали.</p>
+        <p>Много битв совершил он ради того, чтобы вы, дети, постигли скрытые слои и многоголовое внимание, градиенты да веса, и не убоялись глубины нейронных сетей.</p>
+        <p>И поныне бьётся он, живота не щадя, за ваше просвещение. Кто учиться хочет — пусть придёт, хлеб преломит, кваса испьёт и не устрашится.</p>
+        <p class="amen">✥ Слава Евгению, поборнику разума и хлебосолу! ✥</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>Лета 2026 · Писано во славу Евгения Славянина · нейросеть да пребудет с тобою</footer>
+</body>
+</html>
